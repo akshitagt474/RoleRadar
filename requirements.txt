@@ -1,0 +1,15 @@
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.0
+
+# Database (Postgres & ORM)
+SQLAlchemy==2.0.48
+psycopg2-binary==2.9.10
+
+# Scraper & AI
+firecrawl-py==4.22.0
+openai==1.65.1
+
+# Environment & Schema Validation
+pydantic-settings==2.9.0
+python-dotenv==1.0.1

@@ -44,4 +44,3 @@ uvicorn app.main:app --reload
 ```
 
 View the interactive API docs at `http://127.0.0.1:8000/docs`.
-
