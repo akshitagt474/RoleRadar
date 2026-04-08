@@ -1,45 +1,47 @@
-RoleRadar
-RoleRadar is an end-to-end, asynchronous AI agent designed to transform the chaotic process of job searching into a structured data pipeline. It leverages Large Language Models (LLMs) and semantic web scraping to extract intelligence from any career portal without the need for brittle, site-specific code.
+# RoleRadar | AI-Powered Job Intelligence Agent
 
-The Problem
-Traditional web scrapers rely on CSS selectors and XPath, which break the moment a company updates its website UI. RoleRadar solves this by using a "Layout-Agnostic" approach—converting raw HTML into Markdown and using LLM-based semantic analysis to extract data points.
+**RoleRadar** is an end-to-end, asynchronous ETL (Extract, Transform, Load) pipeline that automates the transition from unstructured web data to structured job intelligence. By leveraging Large Language Models (LLMs) and semantic web scraping, it eliminates the fragility of traditional CSS-based scrapers.
 
-Technical Stack
-Backend: FastAPI (Python)
 
-Database: PostgreSQL + SQLAlchemy (ORM)
 
-Extraction: Firecrawl (Semantic Scraper)
+## Key Features
+* **Layout-Agnostic Extraction**: Uses **Firecrawl** to normalize complex career portals into high-signal Markdown, bypassing the need for brittle CSS selectors or XPath.
+* **Semantic Intelligence**: Integrated **Llama-3.3-70B** via **Groq** for near-instant entity extraction, summarization, and data structuring.
+* **Production-Ready Backend**: Built with **FastAPI** utilizing asynchronous Python for non-blocking I/O operations.
+* **Persistent Storage**: Relational data persistence using **PostgreSQL** with **SQLAlchemy ORM** for efficient data management.
+* **Data Integrity**: Implemented strict schema validation via **Pydantic** and idempotency logic to prevent duplicate entries.
 
-Intelligence: Llama-3.3-70B via Groq (Inference Engine)
+## Tech Stack
+* **Language**: Python 3.10+
+* **Framework**: FastAPI
+* **Database**: PostgreSQL
+* **AI/Inference**: Groq (Llama-3.3-70B-Versatile)
+* **Scraping**: Firecrawl SDK
+* **Validation**: Pydantic v2
 
-Validation: Pydantic
+## Architecture
+1.  **Ingestion**: Receives a job posting URL via a RESTful `POST` endpoint.
+2.  **Normalization**: **Firecrawl** extracts core page content, stripping away navigation bars, footers, and tracking scripts.
+3.  **Inference**: The **Llama-3.3-70B** model parses the Markdown, identifying the **Title**, **Company**, **Location**, and a semantic **Summary**.
+4.  **Persistence**: The validated JSON object is committed to a **PostgreSQL** instance via SQLAlchemy.
 
-Architecture
-The system follows a classic ETL (Extract, Transform, Load) pattern:
+## Setup & Installation
 
-Extract: A URL is received via a REST API. Firecrawl bypasses bot-detection and normalizes the page into clean Markdown.
-
-Transform: The Markdown is sent to Llama-3.3-70B with a strict system prompt. The model extracts the job title, company, location, and a concise summary.
-
-Load: The structured JSON is validated by Pydantic and persisted into a PostgreSQL database for long-term storage and analysis.
-
-Setup & Installation
-1. Clone the repository
-Bash
-
-git clone https://github.com/yourusername/role-radar.git
-cd role-radar
-2. Configure Environment Variables
-Create a .env file in the root directory:
-
-Code snippet
-
-FIRECRAWL_API_KEY=your_key_here
-GROQ_API_KEY=your_key_here
+### 1. Configure Environment
+Create a `.env` file in the root directory:
+```env
+FIRECRAWL_API_KEY=your_firecrawl_key
+GROQ_API_KEY=your_groq_key
 DATABASE_URL=postgresql://user:password@localhost:5432/roleradar
-3. Run with Uvicorn
-Bash
-
+```
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+### 3. Launch the agent
+```bash
 uvicorn app.main:app --reload
-Access the interactive documentation at http://127.0.0.1:8000/docs.
+```
+
+View the interactive API docs at `http://127.0.0.1:8000/docs`.
+
